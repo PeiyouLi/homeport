@@ -1,9 +1,9 @@
 #!name=Peiyou-合并模块
-#!desc=防泄露增强 + homeport + iFansClub ADBlock 合并版 | 2026-11-28 | REJECT 优先于住宅分流，三个旧模块停用后只开这一个
+#!desc=防泄露增强 + homeport + iFansClub ADBlock 合并版 | 2026-12-06 | REJECT 优先于住宅分流，三个旧模块停用后只开这一个
 
-# 合并来源（2026-11-25 实拉，2026-11-28 同步 homeport 73 条）：
+# 合并来源（2026-11-25 实拉，2026-11-28 同步 homeport 73 条，2026-12-06 同步 84 条）：
 #  1. 防泄露增强 (DNS & WebRTC)——截图原文重建，无 URL，无法自动更新
-#  2. homeport——PeiyouLi/homeport，本地与线上一致，73 条规则
+#  2. homeport——PeiyouLi/homeport，本地待推送，84 条规则（2026-12-06 补 Muse+X 共 11 条）
 #  3. iFansClub ADBlock——akiralereal/shadowrocket-toolkit，上游最后改动 2026-11-12（desc 里 10-21 未更新而已）
 # 顺序说明：广告 REJECT 在最前，adservice.google.com 这类命中 homeport google.com 后缀的广告域名仍会被拦；
 #  STUN/PORT 拦截在住宅分流之前，与原来三模块同时开的效果一致；ChatGPT 语音走 LiveKit TURN 3478 端口时可能受 PORT 3478 影响，
@@ -287,9 +287,7 @@ PORT,5349,REJECT
 # --- ③ homeport：Anthropic IPv6 段先拒（2 条）---
 IP-CIDR6,2607:6bc0::/48,REJECT,no-resolve
 IP-CIDR6,2607:6bc0:11::/48,REJECT,no-resolve
-
-# --- ④ homeport：走 🏠住宅出口-勿选（71 条）---
-# Anthropic IPv6 段经住宅代理会 502，先拒掉，客户端会自动回落 IPv4
+# --- ④ homeport：走 🏠住宅出口-勿选（82 条）---
 # Claude / Anthropic
 DOMAIN-SUFFIX,claude.ai,🏠住宅出口-勿选
 DOMAIN-SUFFIX,claude.com,🏠住宅出口-勿选
@@ -367,6 +365,21 @@ DOMAIN-SUFFIX,generativeai.google,🏠住宅出口-勿选
 DOMAIN-SUFFIX,labs.google,🏠住宅出口-勿选
 DOMAIN-SUFFIX,notebooklm.google,🏠住宅出口-勿选
 
+
+# Muse / Meta AI（2026-12-06 补锁，域名经 F50 连接页实测）
+DOMAIN-SUFFIX,muse.ai,🏠住宅出口-勿选
+DOMAIN-SUFFIX,meta.ai,🏠住宅出口-勿选
+DOMAIN-SUFFIX,metaaivm.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,meta.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,metaaiusercontent.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,graph.facebook.com,🏠住宅出口-勿选
+
+# X / Grok（2026-12-06 补锁）
+DOMAIN-SUFFIX,x.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,twitter.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,twimg.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,grok.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,x.ai,🏠住宅出口-勿选
 
 # 出口 IP 检测
 DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选

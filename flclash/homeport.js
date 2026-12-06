@@ -44,6 +44,10 @@ const SUFFIX = [
   "ai.google.dev", "antigravity.google", "antigravity-unleash.goog",
   "deepmind.com", "deepmind.google", "generativeai.google",
   "labs.google", "notebooklm.google",
+  // Muse / Meta AI（2026-12-06 补锁）
+  "muse.ai", "meta.ai", "metaaivm.com", "meta.com", "metaaiusercontent.com", "graph.facebook.com",
+  // X / Grok（2026-12-06 补锁）
+  "x.com", "twitter.com", "twimg.com", "grok.com", "x.ai",
   // 出口 IP 检测
   "webshare.io", "ipinfo.io",
 ];
@@ -54,6 +58,8 @@ const PROCESS = [
   "com.anthropic.claude",                 // Claude 安卓 App
   "com.android.vending",                  // Google Play
   "com.google.android.apps.walletnfcrel", // Google Wallet
+  "com.twitter.android",                  // X 安卓 App
+  "ai.x.grok",                            // Grok 安卓 App
 ];
 
 const main = (config) => {
