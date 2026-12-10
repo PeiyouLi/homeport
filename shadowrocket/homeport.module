@@ -1,5 +1,5 @@
 #!name=homeport
-#!desc=Claude、Google、Muse、X、支付与风控域名走备注为 🏠住宅出口-勿选 的住宅节点
+#!desc=Claude、Google、支付与风控域名走备注为 🏠住宅出口-勿选 的住宅节点
 
 [Rule]
 # Anthropic IPv6 段经住宅代理会 502，先拒掉，客户端会自动回落 IPv4
@@ -82,22 +82,6 @@ DOMAIN-SUFFIX,deepmind.google,🏠住宅出口-勿选
 DOMAIN-SUFFIX,generativeai.google,🏠住宅出口-勿选
 DOMAIN-SUFFIX,labs.google,🏠住宅出口-勿选
 DOMAIN-SUFFIX,notebooklm.google,🏠住宅出口-勿选
-
-
-# Muse / Meta AI（2026-12-06 补锁，域名经 F50 连接页实测）
-DOMAIN-SUFFIX,muse.ai,🏠住宅出口-勿选
-DOMAIN-SUFFIX,meta.ai,🏠住宅出口-勿选
-DOMAIN-SUFFIX,metaaivm.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,meta.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,metaaiusercontent.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,graph.facebook.com,🏠住宅出口-勿选
-
-# X / Grok（2026-12-06 补锁）
-DOMAIN-SUFFIX,x.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,twitter.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,twimg.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,grok.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,x.ai,🏠住宅出口-勿选
 
 # 出口 IP 检测
 DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选
