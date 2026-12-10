@@ -5,11 +5,10 @@
 #  1. 防泄露增强 (DNS & WebRTC)——截图原文重建，无 URL，无法自动更新
 #  2. homeport——PeiyouLi/homeport，67 条规则（2026-12-10 移除 Muse+X 11 条并做整合清理）
 # 顺序说明：livekit.cloud 已移到 PORT,3478 之前，保 ChatGPT 语音；FCM 域名豁免直连，排在 Google 住宅规则之前。
-# 2026-12-10 整合：[General]/DNS 归底子 a-nomad 独占，模块只留 [Rule]；OpenAi 规则集从底子补入模块优先命中（与明细规则重复，作兜底）。
+# 2026-12-10 整合：[General]/DNS 归底子 a-nomad 独占，模块只留 [Rule]；OpenAi 规则集曾补入模块致小火箭导入超时，已移除，模块只留明细规则。
 
 [Rule]
-# --- ① 优先命中：住宅规则集（补自 a-nomad，与底子重复）+ FCM 直连豁免 + LiveKit 语音 ---
-RULE-SET,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list,🏠住宅出口-勿选,update-interval=86400
+# --- ① 优先命中：FCM 直连豁免 + LiveKit 语音（模块只用明细规则，不用 RULE-SET，导入会超时）---
 DOMAIN-SUFFIX,mtalk.google.com,DIRECT
 DOMAIN-SUFFIX,mobile-gtalk.l.google.com,DIRECT
 DOMAIN-SUFFIX,livekit.cloud,🏠住宅出口-勿选
