@@ -117,6 +117,22 @@ proxy-groups+:
   - DOMAIN-SUFFIX,labs.google,🏠住宅出口-勿选
   - DOMAIN-SUFFIX,notebooklm.google,🏠住宅出口-勿选
 
+
+  # Muse / Meta AI（2026-12-06 补锁，域名经 F50 连接页实测）
+  - DOMAIN-SUFFIX,muse.ai,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,meta.ai,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,metaaivm.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,meta.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,metaaiusercontent.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,graph.facebook.com,🏠住宅出口-勿选
+
+  # X / Grok（2026-12-06 补锁）
+  - DOMAIN-SUFFIX,x.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,twitter.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,twimg.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,grok.com,🏠住宅出口-勿选
+  - DOMAIN-SUFFIX,x.ai,🏠住宅出口-勿选
+
   # 出口 IP 检测
   - DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选
   - DOMAIN-SUFFIX,ipinfo.io,🏠住宅出口-勿选
