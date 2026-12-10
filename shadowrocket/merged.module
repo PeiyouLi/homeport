@@ -1,26 +1,29 @@
 #!name=Peiyou-合并模块
 #!desc=防泄露增强 + homeport 合并版 | 2026-12-10 | 旧模块停用后只开这一个
 
-# 合并来源（2026-11-25 实拉，2026-11-28 同步 homeport 73 条，2026-12-06 同步 84 条并移除 iFansClub ADBlock，2026-12-10 移除 Muse+X 11 条并执行整合一、二阶段）：
+# 合并来源（2026-11-25 实拉，2026-11-28 同步 homeport 73 条，2026-12-06 同步 84 条并移除 iFansClub ADBlock，2026-12-10 移除 Muse+X 共 11 条）：
 #  1. 防泄露增强 (DNS & WebRTC)——截图原文重建，无 URL，无法自动更新
-#  2. homeport——PeiyouLi/homeport，67 条规则（2026-12-10 移除 Muse+X 11 条并做整合清理）
-# 顺序说明：livekit.cloud 已移到 PORT,3478 之前，保 ChatGPT 语音；FCM 域名豁免直连，排在 Google 住宅规则之前。
-# 2026-12-10 整合：[General]/DNS 归底子 a-nomad 独占，模块只留 [Rule]；OpenAi 规则集从底子补入模块优先命中（与明细规则重复，作兜底）。
+#  2. homeport——PeiyouLi/homeport，73 条规则（2026-12-10 移除 Muse+X 共 11 条，不再走住宅）
+# 顺序说明：STUN/PORT 拦截在住宅分流之前，与原来模块同时开的效果一致；ChatGPT 语音走 LiveKit TURN 3478 端口时可能受 PORT 3478 影响，
+#  若语音异常，把下面 homeport 段的 3 条 livekit 域名移到 PORT 规则之前即可。
+# ipv6=false 已全局关 IPv6，homeport 的 2 条 IP-CIDR6 REJECT 是冗余保留，无害。
+
+[General]
+ipv6 = false
+dns-server = https://dns.alidns.com/dns-query, https://doh.pub/dns-query
+fallback-dns-server = https://1.1.1.1/dns-query, https://8.8.8.8/dns-query
 
 [Rule]
-# --- ① 优先命中：住宅规则集（补自 a-nomad，与底子重复）+ FCM 直连豁免 + LiveKit 语音 ---
-RULE-SET,https://raw.githubusercontent.com/ACL4SSR/ACL4SSR/master/Clash/Ruleset/OpenAi.list,🏠住宅出口-勿选,update-interval=86400
-DOMAIN-SUFFIX,mtalk.google.com,DIRECT
-DOMAIN-SUFFIX,mobile-gtalk.l.google.com,DIRECT
-DOMAIN-SUFFIX,livekit.cloud,🏠住宅出口-勿选
-
-# --- ② 防泄露增强：STUN 关键词 + STUN 端口拦截 ---
+# --- ① 防泄露增强：STUN 关键词 + STUN 端口拦截 ---
 DOMAIN-KEYWORD,stun,REJECT
 PORT,3478,REJECT
 PORT,19302,REJECT
 PORT,5349,REJECT
 
-# --- ③ homeport 明细规则：走 🏠住宅出口-勿选 ---
+# --- ② homeport：Anthropic IPv6 段先拒（2 条）---
+IP-CIDR6,2607:6bc0::/48,REJECT,no-resolve
+IP-CIDR6,2607:6bc0:11::/48,REJECT,no-resolve
+# --- ③ homeport：走 🏠住宅出口-勿选（71 条）---
 # Claude / Anthropic
 DOMAIN-SUFFIX,claude.ai,🏠住宅出口-勿选
 DOMAIN-SUFFIX,claude.com,🏠住宅出口-勿选
@@ -31,6 +34,8 @@ DOMAIN-SUFFIX,claudemcpcontent.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,ant.dev,🏠住宅出口-勿选
 DOMAIN-SUFFIX,antspace.dev,🏠住宅出口-勿选
 DOMAIN-SUFFIX,modelcontextprotocol.io,🏠住宅出口-勿选
+DOMAIN-KEYWORD,anthropic,🏠住宅出口-勿选
+DOMAIN-KEYWORD,claude,🏠住宅出口-勿选
 IP-CIDR,34.8.0.0/16,🏠住宅出口-勿选,no-resolve
 IP-CIDR,153.61.208.0/20,🏠住宅出口-勿选,no-resolve
 IP-CIDR,153.61.224.0/22,🏠住宅出口-勿选,no-resolve
@@ -42,17 +47,20 @@ DOMAIN-SUFFIX,ai.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,api.statsig.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,auth0.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,chatgpt.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,chatgpt.livekit.cloud,🏠住宅出口-勿选
 DOMAIN-SUFFIX,client-api.arkoselabs.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,featuregates.org,🏠住宅出口-勿选
+DOMAIN-SUFFIX,host.livekit.cloud,🏠住宅出口-勿选
 DOMAIN-SUFFIX,identrust.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,launchdarkly.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,oaistatic.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,oaiusercontent.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,observeit.net,🏠住宅出口-勿选
+DOMAIN-SUFFIX,turn.livekit.cloud,🏠住宅出口-勿选
 DOMAIN-SUFFIX,chat.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,livekit.cloud,🏠住宅出口-勿选
 DOMAIN-SUFFIX,sora.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,openai.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,openaiapi-site.azureedge.net,🏠住宅出口-勿选
+DOMAIN-KEYWORD,openai,🏠住宅出口-勿选
 IP-CIDR,24.199.123.28/32,🏠住宅出口-勿选,no-resolve
 IP-CIDR,64.23.132.171/32,🏠住宅出口-勿选,no-resolve
 

@@ -27,11 +27,11 @@ const SUFFIX = [
   "ant.dev", "antspace.dev",
   // OpenAI / ChatGPT
   "ai.com", "api.statsig.com", "auth0.com",
-  "chatgpt.com", "client-api.arkoselabs.com",
-  "featuregates.org", "identrust.com",
+  "chatgpt.com", "chatgpt.livekit.cloud", "client-api.arkoselabs.com",
+  "featuregates.org", "host.livekit.cloud", "identrust.com",
   "launchdarkly.com", "oaistatic.com", "oaiusercontent.com",
-  "observeit.net", "chat.com", "livekit.cloud", "sora.com", "openai.com",
-  "openaiapi-site.azureedge.net",
+  "observeit.net", "turn.livekit.cloud",
+  "chat.com", "livekit.cloud", "sora.com",
   // 监控 / 风控 / 验证 / 支付
   "sentry.io", "datadoghq.com", "growthbook.io", "usefathom.com", "segment.io",
   "siftscience.com", "hcaptcha.com", "challenges.cloudflare.com",
@@ -48,7 +48,7 @@ const SUFFIX = [
   "webshare.io", "ipinfo.io",
 ];
 
-const KEYWORD = ["browser-intake"];
+const KEYWORD = ["anthropic", "claude", "browser-intake", "openai"];
 
 const PROCESS = [
   "com.anthropic.claude",                 // Claude 安卓 App
@@ -81,6 +81,9 @@ const main = (config) => {
   });
 
   const rules = [
+    // Anthropic IPv6 段经住宅代理会 502，先拒掉，客户端会自动回落 IPv4
+    "IP-CIDR6,2607:6bc0::/48,REJECT,no-resolve",
+    "IP-CIDR6,2607:6bc0:11::/48,REJECT,no-resolve",
     ...SUFFIX.map((d) => `DOMAIN-SUFFIX,${d},${EXIT}`),
     ...KEYWORD.map((k) => `DOMAIN-KEYWORD,${k},${EXIT}`),
     `IP-CIDR,34.8.0.0/16,${EXIT},no-resolve`,
