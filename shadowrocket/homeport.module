@@ -1,52 +1,20 @@
 #!name=homeport
-#!desc=Claude、Google、Muse、X、支付与风控域名走备注为 🏠住宅出口-勿选 的住宅节点
+#!desc=选中的网站走备注为 🏠住宅出口-勿选 的住宅节点
 
 [Rule]
-# Anthropic IPv6 段经住宅代理会 502，先拒掉，客户端会自动回落 IPv4
 IP-CIDR6,2607:6bc0::/48,REJECT,no-resolve
 IP-CIDR6,2607:6bc0:11::/48,REJECT,no-resolve
-
-# Claude / Anthropic
 DOMAIN-SUFFIX,claude.ai,🏠住宅出口-勿选
 DOMAIN-SUFFIX,claude.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,clau.de,🏠住宅出口-勿选
 DOMAIN-SUFFIX,anthropic.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,claudeusercontent.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,claudemcpcontent.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,ant.dev,🏠住宅出口-勿选
-DOMAIN-SUFFIX,antspace.dev,🏠住宅出口-勿选
 DOMAIN-SUFFIX,modelcontextprotocol.io,🏠住宅出口-勿选
 DOMAIN-KEYWORD,anthropic,🏠住宅出口-勿选
 DOMAIN-KEYWORD,claude,🏠住宅出口-勿选
-IP-CIDR,34.8.0.0/16,🏠住宅出口-勿选,no-resolve
-IP-CIDR,153.61.208.0/20,🏠住宅出口-勿选,no-resolve
-IP-CIDR,153.61.224.0/22,🏠住宅出口-勿选,no-resolve
 IP-CIDR,160.79.104.0/21,🏠住宅出口-勿选,no-resolve
 IP-ASN,399358,🏠住宅出口-勿选,no-resolve
-
-# OpenAI / ChatGPT
-DOMAIN-SUFFIX,ai.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,api.statsig.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,auth0.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,chatgpt.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,chatgpt.livekit.cloud,🏠住宅出口-勿选
-DOMAIN-SUFFIX,client-api.arkoselabs.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,featuregates.org,🏠住宅出口-勿选
-DOMAIN-SUFFIX,host.livekit.cloud,🏠住宅出口-勿选
-DOMAIN-SUFFIX,identrust.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,launchdarkly.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,oaistatic.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,oaiusercontent.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,observeit.net,🏠住宅出口-勿选
-DOMAIN-SUFFIX,turn.livekit.cloud,🏠住宅出口-勿选
-DOMAIN-SUFFIX,chat.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,livekit.cloud,🏠住宅出口-勿选
-DOMAIN-SUFFIX,sora.com,🏠住宅出口-勿选
-DOMAIN-KEYWORD,openai,🏠住宅出口-勿选
-IP-CIDR,24.199.123.28/32,🏠住宅出口-勿选,no-resolve
-IP-CIDR,64.23.132.171/32,🏠住宅出口-勿选,no-resolve
-
-# 监控 / 风控 / 验证 / 支付
 DOMAIN-SUFFIX,sentry.io,🏠住宅出口-勿选
 DOMAIN-KEYWORD,browser-intake,🏠住宅出口-勿选
 DOMAIN-SUFFIX,datadoghq.com,🏠住宅出口-勿选
@@ -54,51 +22,29 @@ DOMAIN-SUFFIX,growthbook.io,🏠住宅出口-勿选
 DOMAIN-SUFFIX,usefathom.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,segment.io,🏠住宅出口-勿选
 DOMAIN-SUFFIX,siftscience.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,hcaptcha.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,challenges.cloudflare.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,intercom.io,🏠住宅出口-勿选
 DOMAIN-SUFFIX,intercomcdn.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,intercomassets.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,intercom-messenger.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,hcaptcha.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,challenges.cloudflare.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,recaptcha.net,🏠住宅出口-勿选
 DOMAIN-SUFFIX,stripe.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,stripe.network,🏠住宅出口-勿选
 DOMAIN-SUFFIX,stripecdn.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,withpersona.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,yoti.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,statsigapi.net,🏠住宅出口-勿选
-
-# Google（含 Gmail、Google Pay）
 DOMAIN-SUFFIX,google.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,googleapis.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,gstatic.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,googleusercontent.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,gmail.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,recaptcha.net,🏠住宅出口-勿选
-DOMAIN-SUFFIX,ai.google.dev,🏠住宅出口-勿选
-DOMAIN-SUFFIX,antigravity.google,🏠住宅出口-勿选
-DOMAIN-SUFFIX,antigravity-unleash.goog,🏠住宅出口-勿选
-DOMAIN-SUFFIX,deepmind.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,deepmind.google,🏠住宅出口-勿选
-DOMAIN-SUFFIX,generativeai.google,🏠住宅出口-勿选
-DOMAIN-SUFFIX,labs.google,🏠住宅出口-勿选
-DOMAIN-SUFFIX,notebooklm.google,🏠住宅出口-勿选
-
-
-# Muse / Meta AI（2026-12-06 补锁，域名经 F50 连接页实测）
-DOMAIN-SUFFIX,muse.ai,🏠住宅出口-勿选
-DOMAIN-SUFFIX,meta.ai,🏠住宅出口-勿选
-DOMAIN-SUFFIX,metaaivm.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,meta.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,metaaiusercontent.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,graph.facebook.com,🏠住宅出口-勿选
-
-# X / Grok（2026-12-06 补锁）
+DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选
+DOMAIN-SUFFIX,ipinfo.io,🏠住宅出口-勿选
+DOMAIN-SUFFIX,openai.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,chatgpt.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,oaistatic.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,oaiusercontent.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,sora.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,x.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,twitter.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,twimg.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,grok.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,x.ai,🏠住宅出口-勿选
-
-# 出口 IP 检测
-DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选
-DOMAIN-SUFFIX,ipinfo.io,🏠住宅出口-勿选
