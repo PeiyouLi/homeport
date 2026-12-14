@@ -111,11 +111,6 @@ DOMAIN-SUFFIX,metaaiusercontent.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,graph.facebook.com,🏠住宅出口-勿选
 
 # X / Grok（2026-12-06 补锁）
-DOMAIN-SUFFIX,x.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,twitter.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,twimg.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,grok.com,🏠住宅出口-勿选
-DOMAIN-SUFFIX,x.ai,🏠住宅出口-勿选
 
 # 出口 IP 检测
 DOMAIN-SUFFIX,webshare.io,🏠住宅出口-勿选
