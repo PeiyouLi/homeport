@@ -31,6 +31,8 @@ DOMAIN-SUFFIX,stripe.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,stripe.network,🏠住宅出口-勿选
 DOMAIN-SUFFIX,stripecdn.com,🏠住宅出口-勿选
 DOMAIN-SUFFIX,withpersona.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,anthropic.auth0.com,🏠住宅出口-勿选
+DOMAIN-SUFFIX,yoti.com,🏠住宅出口-勿选
 # Google 日常域名走普通代理（2026-12-17 拆分）：Gemini/搜索/静态资源，身份域名仍在下面走住宅
 DOMAIN,gemini.google.com,🚀 节点选择
 DOMAIN,www.google.com,🚀 节点选择
